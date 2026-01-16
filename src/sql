@@ -1,0 +1,28 @@
+CREATE TABLE IF NOT EXISTS airport_booking (
+    id BIGSERIAL PRIMARY KEY,
+    portal_name VARCHAR(100) NOT NULL,
+    passenger_name VARCHAR(100) NOT NULL,
+    passenger_email VARCHAR(100) NOT NULL,
+    flight_number VARCHAR(20) NOT NULL,
+    departure_city VARCHAR(50) NOT NULL,
+    arrival_city VARCHAR(50) NOT NULL,
+    departure_time TIMESTAMP NOT NULL,
+    seat_number VARCHAR(10),
+    booking_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+
+INSERT INTO airport_booking (
+    portal_name,
+    passenger_name,
+    passenger_email,
+    flight_number,
+    departure_city,
+    arrival_city,
+    departure_time,
+    seat_number
+)
+VALUES
+('SkyPortal', 'Alice Smith', 'alice@mail.com', 'SK123', 'Berlin', 'Paris', '2026-02-01 09:00', '12A'),
+('FlyAway', 'Bob Brown', 'bob@mail.com', 'FA456', 'London', 'Rome', '2026-02-02 14:30', '8B'),
+('AirPortal', 'Charlie Davis', 'charlie@mail.com', 'AP789', 'Madrid', 'Tokyo', '2026-02-03 22:00', '15C');
